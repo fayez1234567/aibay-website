@@ -28,7 +28,7 @@ Import the repository into Netlify with **no build command** and the repository 
 ## cPanel deployment after approval
 
 1. Confirm the document root for aibay.co.uk under **Domains** in cPanel and back up the current site before replacing any content.
-2. Upload the root HTML files, the complete `assets/` folder, `robots.txt` and `sitemap.xml` to the approved document root, typically `public_html/`. Include `index.html` at its root. If an existing application handles index routes, review its index order and rewrite rules before switching traffic. Netlify configuration and repository metadata are unnecessary on cPanel.
+2. Upload the root HTML files, the complete `assets/` folder, the `padelbase-privacy/` and `delete-account/` directories, `robots.txt` and `sitemap.xml` to the approved document root, typically `public_html/`. Include `index.html` at its root. If an existing application handles index routes, review its index order and rewrite rules before switching traffic. Netlify configuration and repository metadata are unnecessary on cPanel.
 3. Verify HTTPS and test the homepage, all page links, the forms and the sitemap on the production hostname.
 
 The canonical URLs, social metadata and sitemap target `https://aibay.co.uk/`. Hero and court photography are generated editorial assets. The mockups show example app interfaces.
