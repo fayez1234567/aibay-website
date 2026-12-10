@@ -63,11 +63,11 @@ for (const phone of document.querySelectorAll('[data-screen]')) {
   if (!path) continue;
   const card = phone.closest('.screen-card');
   const screenshot = new Image();
-  screenshot.alt = 'PadelBase app screenshot showing ' + card.querySelector('h3').textContent.toLowerCase();
+  screenshot.alt = 'PadelOrbit app screenshot showing ' + card.querySelector('h3').textContent.toLowerCase();
   screenshot.decoding = 'async';
   screenshot.addEventListener('load', () => {
     phone.replaceChildren(screenshot);
-    card.querySelector('[data-caption]').textContent = 'PadelBase app screenshot';
+    card.querySelector('[data-caption]').textContent = 'PadelOrbit app screenshot';
   }, { once: true });
   screenshot.src = path;
 }
@@ -76,7 +76,7 @@ function downloadEnquiry(subject, body) {
   const url = URL.createObjectURL(new Blob([subject + '\n\n' + body], { type: 'text/plain;charset=utf-8' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'padelbase-enquiry.txt';
+  link.download = 'padelorbit-enquiry.txt';
   document.body.append(link);
   link.click();
   link.remove();
@@ -85,7 +85,7 @@ function downloadEnquiry(subject, body) {
 
 for (const form of document.querySelectorAll('[data-enquiry]')) {
   const kind = form.dataset.enquiry;
-  const subject = kind === 'club' ? 'PadelBase club registration enquiry' : 'PadelBase contact enquiry';
+  const subject = kind === 'club' ? 'PadelOrbit club registration enquiry' : 'PadelOrbit contact enquiry';
   const email = kind === 'club' ? config.clubEmail || config.contactEmail : config.contactEmail;
   const recipient = /^[^\s?&#@]+@[^\s?&#@]+\.[^\s?&#@]+$/.test(email ?? '') ? email : '';
   const endpoint = httpsUrl(config.formEndpoints?.[kind]);

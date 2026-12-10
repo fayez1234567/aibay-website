@@ -1,4 +1,4 @@
-# PadelBase marketing website
+# PadelOrbit marketing website
 
 Static marketing site for **aibay.co.uk**. The site uses HTML, CSS and JavaScript. It works on standard cPanel shared hosting and requires no Node.js server, database or paid API. It has no connection to the app, Supabase or Stripe.
 
