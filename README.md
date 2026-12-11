@@ -23,12 +23,23 @@ Edit `assets/config.js`. It contains public settings only. Keep tokens and secre
 
 ## Netlify preview
 
-Import the repository into Netlify with **no build command** and the repository root as the publish directory. The included `netlify.toml` sets the publish directory and adds a noindex header to preview responses. For a manual upload, use a folder with the HTML files, `assets/`, `robots.txt`, `sitemap.xml` and `netlify.toml` at its root. Confirm the noindex header if search visibility matters. Leave the production domain disconnected from the preview.
+Import the repository into Netlify with **no build command** and the repository root as the publish directory. The included `netlify.toml` sets the publish directory, configures the legal URL redirects and adds a noindex header to preview responses. For a manual upload, include the root HTML files, `assets/`, `padelorbit-privacy/`, `padelorbit-data-deletion/`, `robots.txt`, `sitemap.xml` and `netlify.toml`. Confirm the noindex header if search visibility matters. Leave the production domain disconnected from the preview.
 
 ## cPanel deployment after approval
 
-1. Confirm the document root for aibay.co.uk under **Domains** in cPanel and back up the current site before replacing any content.
-2. Upload the root HTML files, the complete `assets/` folder, the `padelbase-privacy/` and `delete-account/` directories, `robots.txt` and `sitemap.xml` to the approved document root, typically `public_html/`. Include `index.html` at its root. If an existing application handles index routes, review its index order and rewrite rules before switching traffic. Netlify configuration and repository metadata are unnecessary on cPanel.
-3. Verify HTTPS and test the homepage, all page links, the forms and the sitemap on the production hostname.
+1. In cPanel **Domains**, find the document root for `aibay.co.uk`, typically `public_html/`. In **File Manager → Settings**, enable **Show Hidden Files (dotfiles)**. Back up the current site and its root `.htaccess`.
+2. Upload `padelorbit-privacy/` and `padelorbit-data-deletion/` from the merged website branch. Before enabling the redirects, confirm both new HTTPS URLs return 200 and display the expected pages.
+3. If the document root has no `.htaccess`, upload the one from the repository. If it already has one, merge the two `RewriteRule` lines into it after `RewriteEngine On` and ahead of any rules that handle these paths or route all requests to an application. Keep the existing hosting directives. Upload the updated root HTML files and `sitemap.xml`. For a full site upload, include `assets/` and `robots.txt` as well.
+4. Run these checks on the production hostname. Expect one 301 with the exact new HTTPS URL in each `Location` header, then a 200 at each new URL and at the terms URL.
+
+   ```sh
+   curl -sSI https://aibay.co.uk/padelbase-privacy/
+   curl -sSI https://aibay.co.uk/delete-account/
+   curl -fsS -L --max-redirs 1 -o /dev/null -w '%{http_code} %{url_effective}\n' https://aibay.co.uk/padelbase-privacy/
+   curl -fsS -L --max-redirs 1 -o /dev/null -w '%{http_code} %{url_effective}\n' https://aibay.co.uk/delete-account/
+   curl -fsSI https://aibay.co.uk/terms.html
+   ```
+
+5. After the production checks pass, release the app with its updated links and update the privacy policy and data deletion URLs in any applicable store listings and consent-screen settings. Keep both 301 rules in place for existing links.
 
 The canonical URLs, social metadata and sitemap target `https://aibay.co.uk/`. Hero and court photography are generated editorial assets. The mockups show example app interfaces.

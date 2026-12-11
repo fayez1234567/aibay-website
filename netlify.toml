@@ -1,6 +1,30 @@
 [build]
   publish = "."
 
+[[redirects]]
+  from = "/padelbase-privacy"
+  to = "/padelorbit-privacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/padelbase-privacy/index.html"
+  to = "/padelorbit-privacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/delete-account"
+  to = "/padelorbit-data-deletion/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/delete-account/index.html"
+  to = "/padelorbit-data-deletion/"
+  status = 301
+  force = true
+
 # Preview hosting should not compete with the production domain in search.
 [[headers]]
   for = "/*"

@@ -1,0 +1,5 @@
+RewriteEngine On
+
+# Keep published app and store links working after the legal pages move.
+RewriteRule ^padelbase-privacy(?:/index\.html|/)?$ https://aibay.co.uk/padelorbit-privacy/ [R=301,L]
+RewriteRule ^delete-account(?:/index\.html|/)?$ https://aibay.co.uk/padelorbit-data-deletion/ [R=301,L]
